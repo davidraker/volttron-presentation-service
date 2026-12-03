@@ -39,6 +39,18 @@ from .device_formats import resource_mappings
 from .sunspec import NAMEPLATE_MODELS
 
 
+def _serve(rows: list[dict]) -> None:
+    """Registry rows of a device the platform serves. Every row is the platform's to write: inputs are what it serves to
+    the remote, outputs it may seed. What the remote may write moves to Remote Writable, which the interfaces resolve
+    (outputs by default when blank). An input left ``writable=FALSE`` made the interface refuse the platform's own writes
+    to the outstation's inputs, so a bridge feeding a served device wrote nothing."""
+    for row in rows:
+        row['data_source'] = 'server'
+        if not row.get('remote_writable') and row.get('writable') not in (None, ''):
+            row['remote_writable'] = row['writable']
+        row['writable'] = 'TRUE'
+
+
 def _common(options: dict) -> dict:
     topic = str(options.get('topic') or '').strip('/')
     if not topic:
@@ -113,8 +125,7 @@ def _discover_sunspec(options: dict, common: dict, driver_identity: str, service
         remote['driver_role'] = 'slave'
         remote.pop('device_address', None)
         remote['bind_host'] = options.get('bind_host') or '0.0.0.0'
-        for row in rows:
-            row['data_source'] = 'server'
+        _serve(rows)
     fragment, notes = sunspec_discovery.presentation_config(device, common['format_name'], f"devices/{common['topic']}",
                                                             common['uai'], scaling, common['aliases'])
     fragment['mappings'] = resource_mappings(common['format_name'], f"devices/{common['topic']}", common['uai'], common['aliases'])
@@ -209,8 +220,7 @@ def _discover_dnp3(options: dict, common: dict, driver_identity: str, service_id
         remote['driver_role'] = 'outstation'
         remote.pop('outstation_ip', None)
         remote['bind_host'] = options.get('bind_host') or '0.0.0.0'
-        for row in rows:
-            row['data_source'] = 'server'
+        _serve(rows)
         if stores:
             # The addresses the proxy applies the standard's rules with: curve references and enables, the referenced
             # flag, the schedule areas' command, flag, status, entry and block points. On the remote config, which is what
@@ -254,8 +264,7 @@ def _discover_sep2(options: dict, common: dict, registry, driver_identity: str, 
     device_config = sep2_discovery.device_config(common['registry_name'], **kwargs)
     if served:
         device_config['remote_config']['driver_role'] = 'server'
-        for row in rows:
-            row['data_source'] = 'server'
+        _serve(rows)
     fragment = sep2_discovery.presentation_fragment(common['format_name'], mirror, f"devices/{common['topic']}", common['uai'],
                                                     alias=options.get('alias') or None, served=served)     # default: <name>_2030_5
     _set_publication(fragment, common)

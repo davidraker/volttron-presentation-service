@@ -214,6 +214,13 @@ def test_discover_served_composition_emits_store_rows_and_hub_transforms():
     store = [r for r in rows if r['mux_area']]
     wire = [r for r in rows if not r['mux_area']]
     assert len(store) == 1 + 2 * 10 and all(r['data_source'] == 'server' and r['writable'] == 'TRUE' for r in store)
+    # The platform writes every served row, inputs included; the master's permission is Remote Writable (outputs). An
+    # input left FALSE made the interface refuse the bridge's writes to the outstation's own inputs.
+    assert all(r['data_source'] == 'server' and r['writable'] == 'TRUE' for r in wire), 'wire rows are writable too'
+    inputs = [r for r in wire if str(r['object_group']) in ('1', '30')]
+    outputs = [r for r in wire if str(r['object_group']) in ('10', '40')]
+    assert inputs and all(r['remote_writable'] == 'FALSE' for r in inputs)
+    assert outputs and all(r['remote_writable'] == 'TRUE' for r in outputs)
     assert not {r['volttron_point_name'] for r in wire} & {'AO_244', 'AI_328', 'AO_249', 'AI_333'}
     sel = next(r for r in store if r['mux_slot'] == 'selector')
     assert (sel['object_group'], sel['index'], sel['readback_object_group'], sel['readback_index']) == (40, 244, 30, 328)
