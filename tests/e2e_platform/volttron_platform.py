@@ -13,8 +13,10 @@ from pathlib import Path
 from volttrontesting.configs import AgentSources, AgentSpec
 from volttrontesting.platform_cli import PlatformCLI, PlatformError    # noqa: F401  (PlatformError re-exported)
 
-# Unlockable git/path sources, and the RTC agent's classic-VOLTTRON pin.
-EXCLUDED = ('protocol-proxy-dnp3', 'dnp3py', 'volttron-lib-dnp3-driver', 'volttron-realtime-control')
+# Unlockable git/path sources, the RTC agent's classic-VOLTTRON pin, and volttron-testing itself: PlatformCLI writes the
+# platform's poetry project from every distribution in this environment, and a test library's requirements (docker,
+# pytest-timeout, ...) have no place in the platform's lock (interoperability-service #9, volttron-testing #89).
+EXCLUDED = ('protocol-proxy-dnp3', 'dnp3py', 'volttron-lib-dnp3-driver', 'volttron-realtime-control', 'volttron-testing')
 
 SOURCES = AgentSources()
 for name, distribution, checkout in (('interoperability-service', 'interoperability-service', 'interoperability_service'),
