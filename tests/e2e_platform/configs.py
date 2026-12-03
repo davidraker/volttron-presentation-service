@@ -227,6 +227,10 @@ def build(work: Path, ep: Endpoints, openfmb_mode: str, rtc: bool = False, persi
                 if src != dst:
                     src_role, dst_role = roles(kind, src, dst)
                     bridge = {'name': bridge_name(kind, src, dst), 'source': uai(src, src_role), 'target': uai(dst, dst_role)}
+                    if kind == 'telemetry':
+                        # A device's points arrive one poll batch at a time (nameplate and scale-factor points once); the
+                        # chain needs them together, so arrivals merge over the last known values.
+                        bridge['delivery'] = {'kind': 'merge'}
                     if kind == 'control' and src in CONTROL_POINTS:
                         bridge['points'] = CONTROL_POINTS[src]
                     if kind == 'telemetry' and src == 'DNP3':
@@ -253,7 +257,7 @@ def build(work: Path, ep: Endpoints, openfmb_mode: str, rtc: bool = False, persi
         if openfmb_mode == 'bus':
             bridges += [
                 {'name': bridge_name('telemetry', protocol, 'OpenFMB'), 'source': uai(protocol, tel_src),
-                 'target': {'uai': openfmb_alias(protocol, tel_src, 'reading'), 'bus': True}},
+                 'target': {'uai': openfmb_alias(protocol, tel_src, 'reading'), 'bus': True}, 'delivery': {'kind': 'merge'}},
                 {'name': bridge_name('telemetry', 'OpenFMB', protocol), 'source': {'uai': openfmb_alias(protocol, tel_dst, 'reading'), 'bus': True},
                  'target': uai(protocol, tel_dst)},
                 {'name': bridge_name('control', protocol, 'OpenFMB'), 'source': uai(protocol, ctl_src),
