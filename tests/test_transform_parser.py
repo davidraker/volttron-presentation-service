@@ -154,12 +154,17 @@ def test_bundled_curves_through_the_1815_2_edit_window(parser):
     assert read.execute(_apply_batch(out, 'AO', 1))['DERCurve'] == {
         'opModVoltVar': {'openLoopTms': 5}, 'opModHVRTMustTrip': {'CurveData': [{'xvalue': 120, 'yvalue': 0.16}]}}
     # SunSpec: the active curve's points, trimmed to ActPt, and per-curve settings inside Crv.
-    sunspec = {'705': {'Crv': [{'ActPt': 2, 'VRef': 100, 'Pt': [{'V': 95, 'Var': 44}, {'V': 105, 'Var': -44}, {'V': 0, 'Var': 0}]}]}}
+    # VRef (percent of the inverter's VNom) becomes AO0 in volts; the curve is written in percent (AO247 = 129) with
+    # the Y units its DeptRef names (VAR_MAX_PCT -> 2). Back again, VRef needs the target's VNom (target() or the
+    # vnom parameter): with neither it is left out rather than written as volts.
+    sunspec = {'702': {'VNom': 240},
+               '705': {'Crv': [{'ActPt': 2, 'VRef': 100, 'DeptRef': 1, 'Pt': [{'V': 95, 'Var': 44}, {'V': 105, 'Var': -44}, {'V': 0, 'Var': 0}]}]}}
     out = _bundled_pipeline(parser, 'sunspec', '1815.2.outputs').execute(sunspec)
-    assert out['AO'] == {'0': 100}
-    assert out['sequence'] == [{'AO': {'244': 1, '245': 2, '246': 2, '249': 95, '250': 44, '251': 105, '252': -44, '217': 1}}]
+    assert out['AO'] == {'0': 240.0}
+    assert out['sequence'] == [{'AO': {'244': 1, '245': 2, '246': 2, '249': 95, '250': 44, '251': 105, '252': -44, '217': 1,
+                                       '247': 129, '248': 2}}]
     assert _bundled_pipeline(parser, '1815.2.outputs', 'sunspec').execute(_apply_batch(out, 'AO', 0)) == {
-        '705': {'Crv': [{'VRef': 100, 'ActPt': 2, 'Pt': [{'V': 95, 'Var': 44}, {'V': 105, 'Var': -44}]}]}}
+        '705': {'Crv': [{'ActPt': 2, 'Pt': [{'V': 95, 'Var': 44}, {'V': 105, 'Var': -44}], 'DeptRef': 1}]}}
     # 61850: mode curves feed the sequence. The DNP3 curve store (selector, type, pair array) is the profile's own
     # mechanics and no longer a hub group (the Edition 2 rename of 2026-11-11); only the mode curves cross the hub.
     i61850 = {'DVVR': {'VVArCrv': {'crvPts': [{'xVal': 95, 'yVal': 44}]}}}
@@ -321,7 +326,8 @@ def test_bundled_curves_round_trip_sunspec_2030_5_and_61850(parser):
     assert sep2['DERCurve']['opModVoltVar'] == {
         'vRef': 100, 'autonomousVRefEnable': 1, 'autonomousVRefTimeConstant': 300, 'openLoopTms': 5,
         'CurveData': [{'xvalue': 95, 'yvalue': 44}, {'xvalue': 105, 'yvalue': -44}]}   # only ActPt points
-    assert sep2['DERCurve']['opModHVRTMomentaryCessation'] == {'CurveData': [{'xvalue': 118, 'yvalue': 1}]}
+    # IEEE 2030.5-2023 DERControlBase: a ride-through pair is (duration in seconds, percent voltage).
+    assert sep2['DERCurve']['opModHVRTMomentaryCessation'] == {'CurveData': [{'xvalue': 1, 'yvalue': 118}]}
     assert sep2['DERCurve']['opModHFRTMustTrip'] == {'CurveData': [{'xvalue': 62, 'yvalue': 0.16}]}
     # Writing back emits the single active curve with its point count.
     expected_sunspec = {'705': {'Crv': [{'ActPt': 2, 'VRef': 100, 'VRefAutoEna': 1, 'VRefAutoTms': 300, 'RspTms': 5,
@@ -332,7 +338,7 @@ def test_bundled_curves_round_trip_sunspec_2030_5_and_61850(parser):
     assert _bundled_pipeline(parser, '2030.5', 'sunspec').execute(sep2) == expected_sunspec
     i61850 = _bundled_pipeline(parser, '2030.5', '61850').execute(sep2)
     assert i61850['DVVR']['VVArCrv'] == {'numPts': 2, 'crvPts': [{'xVal': 95, 'yVal': 44}, {'xVal': 105, 'yVal': -44}]}
-    assert i61850['PTOV2']['TmVChr'] == {'numPts': 1, 'crvPts': [{'xVal': 118, 'yVal': 1}]}
+    assert i61850['PTOV2']['TmVChr'] == {'numPts': 1, 'crvPts': [{'xVal': 1, 'yVal': 118}]}     # time-voltage
     assert _bundled_pipeline(parser, '61850', '2030.5').execute(i61850)['DERCurve'] == {
         k: {a: v for a, v in mode.items() if a != 'vRef'} for k, mode in sep2['DERCurve'].items()}
     from_sunspec = _bundled_pipeline(parser, 'sunspec', '61850').execute(sunspec)

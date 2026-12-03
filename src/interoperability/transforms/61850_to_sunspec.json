@@ -115,15 +115,15 @@
           "MustTrip": {
             "ActPt": "transform[#, PTOV1, TmVChr, crvPts](count())",
             "Pt[#]": {
-              "V": "transform[#, PTOV1, TmVChr, crvPts[#], xVal]()",
-              "Tms": "transform[#, PTOV1, TmVChr, crvPts[#], yVal]()"
+              "V": "transform[#, PTOV1, TmVChr, crvPts[#], yVal]()",
+              "Tms": "transform[#, PTOV1, TmVChr, crvPts[#], xVal]()"
             }
           },
           "MomCess": {
             "ActPt": "transform[#, PTOV2, TmVChr, crvPts](count())",
             "Pt[#]": {
-              "V": "transform[#, PTOV2, TmVChr, crvPts[#], xVal]()",
-              "Tms": "transform[#, PTOV2, TmVChr, crvPts[#], yVal]()"
+              "V": "transform[#, PTOV2, TmVChr, crvPts[#], yVal]()",
+              "Tms": "transform[#, PTOV2, TmVChr, crvPts[#], xVal]()"
             }
           }
         }
@@ -134,15 +134,15 @@
           "MustTrip": {
             "ActPt": "transform[#, PTUV1, TmVChr, crvPts](count())",
             "Pt[#]": {
-              "V": "transform[#, PTUV1, TmVChr, crvPts[#], xVal]()",
-              "Tms": "transform[#, PTUV1, TmVChr, crvPts[#], yVal]()"
+              "V": "transform[#, PTUV1, TmVChr, crvPts[#], yVal]()",
+              "Tms": "transform[#, PTUV1, TmVChr, crvPts[#], xVal]()"
             }
           },
           "MomCess": {
             "ActPt": "transform[#, PTUV2, TmVChr, crvPts](count())",
             "Pt[#]": {
-              "V": "transform[#, PTUV2, TmVChr, crvPts[#], xVal]()",
-              "Tms": "transform[#, PTUV2, TmVChr, crvPts[#], yVal]()"
+              "V": "transform[#, PTUV2, TmVChr, crvPts[#], yVal]()",
+              "Tms": "transform[#, PTUV2, TmVChr, crvPts[#], xVal]()"
             }
           }
         }

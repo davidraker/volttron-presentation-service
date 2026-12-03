@@ -119,15 +119,15 @@
           "MustTrip": {
             "ActPt": "transform[#, opModLVRTMustTrip, CurveData](count())",
             "Pt[#]": {
-              "V": "transform[#, opModLVRTMustTrip, CurveData[#], xvalue]()",
-              "Tms": "transform[#, opModLVRTMustTrip, CurveData[#], yvalue]()"
+              "V": "transform[#, opModLVRTMustTrip, CurveData[#], yvalue]()",
+              "Tms": "transform[#, opModLVRTMustTrip, CurveData[#], xvalue]()"
             }
           },
           "MomCess": {
             "ActPt": "transform[#, opModLVRTMomentaryCessation, CurveData](count())",
             "Pt[#]": {
-              "V": "transform[#, opModLVRTMomentaryCessation, CurveData[#], xvalue]()",
-              "Tms": "transform[#, opModLVRTMomentaryCessation, CurveData[#], yvalue]()"
+              "V": "transform[#, opModLVRTMomentaryCessation, CurveData[#], yvalue]()",
+              "Tms": "transform[#, opModLVRTMomentaryCessation, CurveData[#], xvalue]()"
             }
           }
         }
@@ -138,15 +138,15 @@
           "MustTrip": {
             "ActPt": "transform[#, opModHVRTMustTrip, CurveData](count())",
             "Pt[#]": {
-              "V": "transform[#, opModHVRTMustTrip, CurveData[#], xvalue]()",
-              "Tms": "transform[#, opModHVRTMustTrip, CurveData[#], yvalue]()"
+              "V": "transform[#, opModHVRTMustTrip, CurveData[#], yvalue]()",
+              "Tms": "transform[#, opModHVRTMustTrip, CurveData[#], xvalue]()"
             }
           },
           "MomCess": {
             "ActPt": "transform[#, opModHVRTMomentaryCessation, CurveData](count())",
             "Pt[#]": {
-              "V": "transform[#, opModHVRTMomentaryCessation, CurveData[#], xvalue]()",
-              "Tms": "transform[#, opModHVRTMomentaryCessation, CurveData[#], yvalue]()"
+              "V": "transform[#, opModHVRTMomentaryCessation, CurveData[#], yvalue]()",
+              "Tms": "transform[#, opModHVRTMomentaryCessation, CurveData[#], xvalue]()"
             }
           }
         }

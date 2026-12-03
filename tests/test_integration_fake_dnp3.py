@@ -119,7 +119,8 @@ def test_registries_reflect_the_scaling_mode(device):
                                       'transform': '', 'notes': 'Nameplate Minimum Voltage Rating'}
     assert transform_rows['AI_537']['data_source'] == 'short_poll'                                                             # a reading
     assert transform_rows['AO_217']['data_source'] == 'short_poll'                                                             # writable: never nameplate
-    assert driver_rows['AI_2']['scaling'] == 0.1 and driver_rows['AI_2']['transform'] == 'scale(0.1)'
+    # the proxy applies the Scaling column; a scale() transform as well would apply the multiplier twice
+    assert driver_rows['AI_2']['scaling'] == 0.1 and driver_rows['AI_2']['transform'] == ''
     assert driver_rows['AO_217']['object_group'] == 40 and driver_rows['AO_217']['transform'] == ''      # multiplier 1: nothing to apply
     assert {r['volttron_point_name']: r['object_group'] for r in dnp3_registry_rows(device, 'service') if r['volttron_point_name'] in ('BI_0', 'BO_3', 'CTR_5000')} == {'BI_0': 1, 'BO_3': 10, 'CTR_5000': 20}
     fake = {r['volttron_point_name']: r for r in fake_registry_rows(device, 'service')}

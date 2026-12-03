@@ -91,7 +91,9 @@
           "329": "transform[#](const(2))",
           "330": "transform[#, ActPt]()",
           "*points": "transform[#, Pt](take('ActPt'), unpairs(333, V, Var))",
-          "297": "transform[#](const(1))"
+          "297": "transform[#](const(1))",
+          "331": "transform[#](const(129))",
+          "332": "transform[#, DeptRef](code_map('1:2,2:3,0:4'))"
         }
       },
       "sequence[#] opModWattVar": {
@@ -111,7 +113,9 @@
           "329": "transform[#](const(5))",
           "330": "transform[#, ActPt]()",
           "*points": "transform[#, Pt](take('ActPt'), unpairs(333, V, W))",
-          "248": "transform[#](const(3))"
+          "248": "transform[#](const(3))",
+          "331": "transform[#](const(129))",
+          "332": "transform[#, DeptRef](code_map('0:5'))"
         }
       },
       "sequence[#] opModHVRTMustTrip": {
@@ -120,8 +124,10 @@
           "328": "transform[#](const(4))",
           "329": "transform[#](const(9))",
           "330": "transform[#, ActPt]()",
-          "*points": "transform[#, Pt](take('ActPt'), unpairs(333, V, Tms))",
-          "73": "transform[#](const(4))"
+          "*points": "transform[#, Pt](take('ActPt'), scale_fields('Tms:1000'), unpairs(333, Tms, V))",
+          "73": "transform[#](const(4))",
+          "331": "transform[#](const(4))",
+          "332": "transform[#](const(8))"
         }
       },
       "sequence[#] opModHVRTMomentaryCessation": {
@@ -130,8 +136,10 @@
           "328": "transform[#](const(5))",
           "329": "transform[#](const(10))",
           "330": "transform[#, ActPt]()",
-          "*points": "transform[#, Pt](take('ActPt'), unpairs(333, V, Tms))",
-          "75": "transform[#](const(5))"
+          "*points": "transform[#, Pt](take('ActPt'), scale_fields('Tms:1000'), unpairs(333, Tms, V))",
+          "75": "transform[#](const(5))",
+          "331": "transform[#](const(4))",
+          "332": "transform[#](const(8))"
         }
       },
       "sequence[#] opModLVRTMustTrip": {
@@ -140,8 +148,10 @@
           "328": "transform[#](const(6))",
           "329": "transform[#](const(11))",
           "330": "transform[#, ActPt]()",
-          "*points": "transform[#, Pt](take('ActPt'), unpairs(333, V, Tms))",
-          "74": "transform[#](const(6))"
+          "*points": "transform[#, Pt](take('ActPt'), scale_fields('Tms:1000'), unpairs(333, Tms, V))",
+          "74": "transform[#](const(6))",
+          "331": "transform[#](const(4))",
+          "332": "transform[#](const(8))"
         }
       },
       "sequence[#] opModLVRTMomentaryCessation": {
@@ -150,8 +160,10 @@
           "328": "transform[#](const(7))",
           "329": "transform[#](const(12))",
           "330": "transform[#, ActPt]()",
-          "*points": "transform[#, Pt](take('ActPt'), unpairs(333, V, Tms))",
-          "76": "transform[#](const(7))"
+          "*points": "transform[#, Pt](take('ActPt'), scale_fields('Tms:1000'), unpairs(333, Tms, V))",
+          "76": "transform[#](const(7))",
+          "331": "transform[#](const(4))",
+          "332": "transform[#](const(8))"
         }
       },
       "sequence[#] opModHFRTMustTrip": {
@@ -181,7 +193,7 @@
     "output_format": "1815.2.outputs",
     "pattern": {
       "AO": {
-        "0": "transform[705, Crv, 0, VRef]()",
+        "0": "transform[705, Crv, 0, VRef](from_percent_of(first_nonzero_of('/702.VNom', '/702.VNomRtg')))",
         "1": null,
         "6": "transform[703, ESVHi]()",
         "7": "transform[703, ESVLo]()",
@@ -232,7 +244,9 @@
           "245": "transform[#](const(2))",
           "246": "transform[#, ActPt]()",
           "*points": "transform[#, Pt](take('ActPt'), unpairs(249, V, Var))",
-          "217": "transform[#](const(1))"
+          "217": "transform[#](const(1))",
+          "247": "transform[#](const(129))",
+          "248": "transform[#, DeptRef](code_map('1:2,2:3,0:4'))"
         }
       },
       "sequence[#] opModWattVar": {
@@ -252,7 +266,9 @@
           "245": "transform[#](const(5))",
           "246": "transform[#, ActPt]()",
           "*points": "transform[#, Pt](take('ActPt'), unpairs(249, V, W))",
-          "173": "transform[#](const(3))"
+          "173": "transform[#](const(3))",
+          "247": "transform[#](const(129))",
+          "248": "transform[#, DeptRef](code_map('0:5'))"
         }
       },
       "sequence[#] opModHVRTMustTrip": {
@@ -261,8 +277,10 @@
           "244": "transform[#](const(4))",
           "245": "transform[#](const(9))",
           "246": "transform[#, ActPt]()",
-          "*points": "transform[#, Pt](take('ActPt'), unpairs(249, V, Tms))",
-          "23": "transform[#](const(4))"
+          "*points": "transform[#, Pt](take('ActPt'), scale_fields('Tms:1000'), unpairs(249, Tms, V))",
+          "23": "transform[#](const(4))",
+          "247": "transform[#](const(4))",
+          "248": "transform[#](const(8))"
         }
       },
       "sequence[#] opModHVRTMomentaryCessation": {
@@ -271,8 +289,10 @@
           "244": "transform[#](const(5))",
           "245": "transform[#](const(10))",
           "246": "transform[#, ActPt]()",
-          "*points": "transform[#, Pt](take('ActPt'), unpairs(249, V, Tms))",
-          "25": "transform[#](const(5))"
+          "*points": "transform[#, Pt](take('ActPt'), scale_fields('Tms:1000'), unpairs(249, Tms, V))",
+          "25": "transform[#](const(5))",
+          "247": "transform[#](const(4))",
+          "248": "transform[#](const(8))"
         }
       },
       "sequence[#] opModLVRTMustTrip": {
@@ -281,8 +301,10 @@
           "244": "transform[#](const(6))",
           "245": "transform[#](const(11))",
           "246": "transform[#, ActPt]()",
-          "*points": "transform[#, Pt](take('ActPt'), unpairs(249, V, Tms))",
-          "24": "transform[#](const(6))"
+          "*points": "transform[#, Pt](take('ActPt'), scale_fields('Tms:1000'), unpairs(249, Tms, V))",
+          "24": "transform[#](const(6))",
+          "247": "transform[#](const(4))",
+          "248": "transform[#](const(8))"
         }
       },
       "sequence[#] opModLVRTMomentaryCessation": {
@@ -291,8 +313,10 @@
           "244": "transform[#](const(7))",
           "245": "transform[#](const(12))",
           "246": "transform[#, ActPt]()",
-          "*points": "transform[#, Pt](take('ActPt'), unpairs(249, V, Tms))",
-          "26": "transform[#](const(7))"
+          "*points": "transform[#, Pt](take('ActPt'), scale_fields('Tms:1000'), unpairs(249, Tms, V))",
+          "26": "transform[#](const(7))",
+          "247": "transform[#](const(4))",
+          "248": "transform[#](const(8))"
         }
       },
       "sequence[#] opModHFRTMustTrip": {

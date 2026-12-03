@@ -517,9 +517,10 @@ registry. `dnp3_device_transforms` maps the device onto `1815.2.inputs` (AI, BI,
 `1815.2.outputs` (the AO and BO read-back), and back from `1815.2.outputs` only, since inputs are
 read-only on a device; the curve edit window's `sequence` batches are carried to the device as ordered
 lists of flat points. Multipliers and offsets come from the profile, so both scaling modes work without
-device discovery: `transform` applies them on the device edge, `driver` writes them into the registry's
-`Transform` column (`scale(0.1)`) and `Scaling` column for the driver to apply with their inverses. The
-current dnp3 driver applies neither, so `transform` is the mode that works today. DNP3 has no
+device discovery: `service` applies them on the device edge, `driver` (the default) writes the multiplier into
+the registry's `Scaling` column, which the DNP3 proxy applies in both directions and in both roles (multiplexed
+curve and schedule buffers included); an offset goes in the `Transform` column (`add(...)`). The multiplier is
+never in both columns, since the proxy and the driver framework would each apply it. DNP3 has no
 self-description: `interoperability.discovery.dnp3` takes the point set from a test-tool profile file
 (`--profile mandatory_1547.json`) or from any index listing such as an integrity poll, and writes the
 same configuration set as the SunSpec tool. `tests/integration/fake_dnp3/` is the worked case, with

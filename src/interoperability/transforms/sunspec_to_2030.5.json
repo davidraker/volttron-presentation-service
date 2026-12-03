@@ -129,29 +129,29 @@
         "opModHVRTMustTrip": {
           "CurveData[#]": {
             "#": "transform(take('708.Crv.0.MustTrip.ActPt'))",
-            "xvalue": "transform[708, Crv, 0, MustTrip, Pt[#], V]()",
-            "yvalue": "transform[708, Crv, 0, MustTrip, Pt[#], Tms]()"
+            "xvalue": "transform[708, Crv, 0, MustTrip, Pt[#], Tms]()",
+            "yvalue": "transform[708, Crv, 0, MustTrip, Pt[#], V]()"
           }
         },
         "opModLVRTMustTrip": {
           "CurveData[#]": {
             "#": "transform(take('707.Crv.0.MustTrip.ActPt'))",
-            "xvalue": "transform[707, Crv, 0, MustTrip, Pt[#], V]()",
-            "yvalue": "transform[707, Crv, 0, MustTrip, Pt[#], Tms]()"
+            "xvalue": "transform[707, Crv, 0, MustTrip, Pt[#], Tms]()",
+            "yvalue": "transform[707, Crv, 0, MustTrip, Pt[#], V]()"
           }
         },
         "opModHVRTMomentaryCessation": {
           "CurveData[#]": {
             "#": "transform(take('708.Crv.0.MomCess.ActPt'))",
-            "xvalue": "transform[708, Crv, 0, MomCess, Pt[#], V]()",
-            "yvalue": "transform[708, Crv, 0, MomCess, Pt[#], Tms]()"
+            "xvalue": "transform[708, Crv, 0, MomCess, Pt[#], Tms]()",
+            "yvalue": "transform[708, Crv, 0, MomCess, Pt[#], V]()"
           }
         },
         "opModLVRTMomentaryCessation": {
           "CurveData[#]": {
             "#": "transform(take('707.Crv.0.MomCess.ActPt'))",
-            "xvalue": "transform[707, Crv, 0, MomCess, Pt[#], V]()",
-            "yvalue": "transform[707, Crv, 0, MomCess, Pt[#], Tms]()"
+            "xvalue": "transform[707, Crv, 0, MomCess, Pt[#], Tms]()",
+            "yvalue": "transform[707, Crv, 0, MomCess, Pt[#], V]()"
           }
         },
         "opModHFRTMustTrip": {

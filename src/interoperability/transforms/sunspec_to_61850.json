@@ -116,8 +116,8 @@
           "numPts": "transform[708, Crv, 0, MustTrip, ActPt]()",
           "crvPts[#]": {
             "#": "transform(take('708.Crv.0.MustTrip.ActPt'))",
-            "xVal": "transform[708, Crv, 0, MustTrip, Pt[#], V]()",
-            "yVal": "transform[708, Crv, 0, MustTrip, Pt[#], Tms]()"
+            "xVal": "transform[708, Crv, 0, MustTrip, Pt[#], Tms]()",
+            "yVal": "transform[708, Crv, 0, MustTrip, Pt[#], V]()"
           }
         }
       },
@@ -126,8 +126,8 @@
           "numPts": "transform[708, Crv, 0, MomCess, ActPt]()",
           "crvPts[#]": {
             "#": "transform(take('708.Crv.0.MomCess.ActPt'))",
-            "xVal": "transform[708, Crv, 0, MomCess, Pt[#], V]()",
-            "yVal": "transform[708, Crv, 0, MomCess, Pt[#], Tms]()"
+            "xVal": "transform[708, Crv, 0, MomCess, Pt[#], Tms]()",
+            "yVal": "transform[708, Crv, 0, MomCess, Pt[#], V]()"
           }
         }
       },
@@ -136,8 +136,8 @@
           "numPts": "transform[707, Crv, 0, MustTrip, ActPt]()",
           "crvPts[#]": {
             "#": "transform(take('707.Crv.0.MustTrip.ActPt'))",
-            "xVal": "transform[707, Crv, 0, MustTrip, Pt[#], V]()",
-            "yVal": "transform[707, Crv, 0, MustTrip, Pt[#], Tms]()"
+            "xVal": "transform[707, Crv, 0, MustTrip, Pt[#], Tms]()",
+            "yVal": "transform[707, Crv, 0, MustTrip, Pt[#], V]()"
           }
         }
       },
@@ -146,8 +146,8 @@
           "numPts": "transform[707, Crv, 0, MomCess, ActPt]()",
           "crvPts[#]": {
             "#": "transform(take('707.Crv.0.MomCess.ActPt'))",
-            "xVal": "transform[707, Crv, 0, MomCess, Pt[#], V]()",
-            "yVal": "transform[707, Crv, 0, MomCess, Pt[#], Tms]()"
+            "xVal": "transform[707, Crv, 0, MomCess, Pt[#], Tms]()",
+            "yVal": "transform[707, Crv, 0, MomCess, Pt[#], V]()"
           }
         }
       },

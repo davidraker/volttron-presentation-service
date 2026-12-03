@@ -12,9 +12,10 @@ the service's IEEE 1815.2 point registry, and writes:
   :mod:`interoperability.discovery.device_formats`.
 
 Point names are ``<table>_<index>`` (``AI_297``). Scaling: the profile's multipliers are fixed, so either
-the transforms apply them (``transform``) or the driver will, once it applies registry transforms with
-their inverses (``driver``); in that mode the registry carries ``Transform`` entries (``scale(0.001)``) and
-the same value in the driver's ``Scaling`` column. The current dnp3 driver applies neither.
+the format's transforms apply them (``service``) or the driver does (``driver``, the default). In driver mode
+the registry's ``Scaling`` column carries the multiplier, which the DNP3 proxy applies in both directions and
+in both roles (multiplexed buffers included); an offset goes in the ``Transform`` column (``add(...)``), which
+the driver framework applies. The multiplier is never in both: the proxy and the framework would each apply it.
 
     PYTHONPATH=src python -m interoperability.discovery.dnp3 --profile mandatory_1547.json --out build/
 """
@@ -142,8 +143,8 @@ def dnp3_registry_rows(device: DiscoveredDnp3Device, scaling: str, variations: d
     rows = []
     for p in device.points:
         transform = ''
-        if scaling == 'driver' and (p.multiplier != 1 or p.offset):
-            transform = ', '.join(([f'scale({p.multiplier!r})'] if p.multiplier != 1 else []) + ([f'add({p.offset!r})'] if p.offset else []))
+        if scaling == 'driver' and p.offset:
+            transform = f'add({p.offset!r})'        # the multiplier is the Scaling column's, applied by the proxy
         rows.append({'point_name': p.uid, 'volttron_point_name': p.name, 'object_group': DNP3_GROUPS[p.table],
                      'variation': variations[p.table], 'index': p.index,
                      'scaling': p.multiplier if scaling == 'driver' else 1, 'units': p.units,
@@ -162,8 +163,8 @@ def store_registry_rows(stores, scaling: str, variations: dict[str, int] | None 
         definition = dnp3_point_definition(store.written)
         multiplier, offset = dnp3_scaling(store.written)
         transform = ''
-        if scaling == 'driver' and (multiplier != 1 or offset):
-            transform = ', '.join(([f'scale({multiplier!r})'] if multiplier != 1 else []) + ([f'add({offset!r})'] if offset else []))
+        if scaling == 'driver' and offset:
+            transform = f'add({offset!r})'          # the multiplier is the Scaling column's, applied by the proxy
         rows.append({'point_name': store.uid, 'volttron_point_name': store.name, 'object_group': DNP3_GROUPS[table],
                      'variation': variations[table], 'index': int(index),
                      'scaling': multiplier if scaling == 'driver' else 1, 'units': definition.units or '',

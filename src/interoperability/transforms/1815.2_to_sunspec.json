@@ -89,8 +89,8 @@
       "705": {
         "Ena": "transform[BI, 81]()",
         "Crv[#]": {
-          "#": "transform(curve_of('AI.297', 'curves', 'AI', 'AI.328'), as_list())",
-          "VRef": "transform[AI, 29]()",
+          "#": "transform(curve_of('AI.297', 'curves', 'AI', 'AI.328'), curve_x_percent_of('331', 333, '/AI.29', '/AI.30'), as_list())",
+          "VRef": "transform[AI, 29](add_reg('/AI.30'), percent_of(target('sunspec', '702.VNom|702.VNomRtg', 'vnom')))",
           "VRefAutoEna": "transform[BI, 93]()",
           "VRefAutoTms": "transform[AI, 300]()",
           "RspTms": "transform[AI, 298]()",
@@ -99,39 +99,41 @@
             "#": "transform[#](pairs(333, 100, V, Var), take('330'))",
             "V": "transform[#, V]()",
             "Var": "transform[#, Var]()"
-          }
+          },
+          "DeptRef": "transform[#, 332](code_map('2:1,3:2,4:0'))"
         }
       },
       "706": {
         "Ena": "transform[BI, 77]()",
         "Crv[#]": {
-          "#": "transform(curve_of('AI.248', 'curves', 'AI', 'AI.328'), as_list())",
+          "#": "transform(curve_of('AI.248', 'curves', 'AI', 'AI.328'), curve_x_percent_of('331', 333, '/AI.29', '/AI.30'), as_list())",
           "RspTms": "transform[AI, 251]()",
           "ActPt": "transform[#, 330]()",
           "Pt[#]": {
             "#": "transform[#](pairs(333, 100, V, W), take('330'))",
             "V": "transform[#, V]()",
             "W": "transform[#, W]()"
-          }
+          },
+          "DeptRef": "transform[#, 332](code_map('5:0'))"
         }
       },
       "707": {
         "Crv[#]": {
           "#": "transform(as_list())",
           "MustTrip": {
-            "ActPt": "transform[AI, 330](when_equal('AI.328', 'AI.74'))",
+            "ActPt": "transform[#](curve_of('AI.74', 'curves', 'AI', 'AI.328'), pick('330'))",
             "Pt[#]": {
-              "#": "transform[AI](when_equal('AI.328', 'AI.74'), pairs(333, 100, V, Tms), take('AI.330'))",
+              "#": "transform[#](curve_of('AI.74', 'curves', 'AI', 'AI.328'), curve_points('330', 333, Tms, V))",
               "V": "transform[#, V]()",
-              "Tms": "transform[#, Tms]()"
+              "Tms": "transform[#, Tms](scale(0.001))"
             }
           },
           "MomCess": {
-            "ActPt": "transform[AI, 330](when_equal('AI.328', 'AI.76'))",
+            "ActPt": "transform[#](curve_of('AI.76', 'curves', 'AI', 'AI.328'), pick('330'))",
             "Pt[#]": {
-              "#": "transform[AI](when_equal('AI.328', 'AI.76'), pairs(333, 100, V, Tms), take('AI.330'))",
+              "#": "transform[#](curve_of('AI.76', 'curves', 'AI', 'AI.328'), curve_points('330', 333, Tms, V))",
               "V": "transform[#, V]()",
-              "Tms": "transform[#, Tms]()"
+              "Tms": "transform[#, Tms](scale(0.001))"
             }
           }
         }
@@ -140,19 +142,19 @@
         "Crv[#]": {
           "#": "transform(as_list())",
           "MustTrip": {
-            "ActPt": "transform[AI, 330](when_equal('AI.328', 'AI.73'))",
+            "ActPt": "transform[#](curve_of('AI.73', 'curves', 'AI', 'AI.328'), pick('330'))",
             "Pt[#]": {
-              "#": "transform[AI](when_equal('AI.328', 'AI.73'), pairs(333, 100, V, Tms), take('AI.330'))",
+              "#": "transform[#](curve_of('AI.73', 'curves', 'AI', 'AI.328'), curve_points('330', 333, Tms, V))",
               "V": "transform[#, V]()",
-              "Tms": "transform[#, Tms]()"
+              "Tms": "transform[#, Tms](scale(0.001))"
             }
           },
           "MomCess": {
-            "ActPt": "transform[AI, 330](when_equal('AI.328', 'AI.75'))",
+            "ActPt": "transform[#](curve_of('AI.75', 'curves', 'AI', 'AI.328'), pick('330'))",
             "Pt[#]": {
-              "#": "transform[AI](when_equal('AI.328', 'AI.75'), pairs(333, 100, V, Tms), take('AI.330'))",
+              "#": "transform[#](curve_of('AI.75', 'curves', 'AI', 'AI.328'), curve_points('330', 333, Tms, V))",
               "V": "transform[#, V]()",
-              "Tms": "transform[#, Tms]()"
+              "Tms": "transform[#, Tms](scale(0.001))"
             }
           }
         }
@@ -302,8 +304,8 @@
       "705": {
         "Ena": "transform[BO, 29]()",
         "Crv[#]": {
-          "#": "transform(curve_of('AO.217', 'curves', 'AO', 'AO.244'), as_list())",
-          "VRef": "transform[AO, 0]()",
+          "#": "transform(curve_of('AO.217', 'curves', 'AO', 'AO.244'), curve_x_percent_of('247', 249, '/AO.0', '/AO.1'), as_list())",
+          "VRef": "transform[AO, 0](add_reg('/AO.1'), percent_of(target('sunspec', '702.VNom|702.VNomRtg', 'vnom')))",
           "VRefAutoEna": "transform[BO, 41]()",
           "VRefAutoTms": "transform[AO, 220]()",
           "RspTms": "transform[AO, 218]()",
@@ -312,39 +314,41 @@
             "#": "transform[#](pairs(249, 100, V, Var), take('246'))",
             "V": "transform[#, V]()",
             "Var": "transform[#, Var]()"
-          }
+          },
+          "DeptRef": "transform[#, 248](code_map('2:1,3:2,4:0'))"
         }
       },
       "706": {
         "Ena": "transform[BO, 25]()",
         "Crv[#]": {
-          "#": "transform(curve_of('AO.173', 'curves', 'AO', 'AO.244'), as_list())",
+          "#": "transform(curve_of('AO.173', 'curves', 'AO', 'AO.244'), curve_x_percent_of('247', 249, '/AO.0', '/AO.1'), as_list())",
           "RspTms": "transform[AO, 175]()",
           "ActPt": "transform[#, 246]()",
           "Pt[#]": {
             "#": "transform[#](pairs(249, 100, V, W), take('246'))",
             "V": "transform[#, V]()",
             "W": "transform[#, W]()"
-          }
+          },
+          "DeptRef": "transform[#, 248](code_map('5:0'))"
         }
       },
       "707": {
         "Crv[#]": {
           "#": "transform(as_list())",
           "MustTrip": {
-            "ActPt": "transform[AO, 246](when_equal('AO.244', 'AO.24'))",
+            "ActPt": "transform[#](curve_of('AO.24', 'curves', 'AO', 'AO.244'), pick('246'))",
             "Pt[#]": {
-              "#": "transform[AO](when_equal('AO.244', 'AO.24'), pairs(249, 100, V, Tms), take('AO.246'))",
+              "#": "transform[#](curve_of('AO.24', 'curves', 'AO', 'AO.244'), curve_points('246', 249, Tms, V))",
               "V": "transform[#, V]()",
-              "Tms": "transform[#, Tms]()"
+              "Tms": "transform[#, Tms](scale(0.001))"
             }
           },
           "MomCess": {
-            "ActPt": "transform[AO, 246](when_equal('AO.244', 'AO.26'))",
+            "ActPt": "transform[#](curve_of('AO.26', 'curves', 'AO', 'AO.244'), pick('246'))",
             "Pt[#]": {
-              "#": "transform[AO](when_equal('AO.244', 'AO.26'), pairs(249, 100, V, Tms), take('AO.246'))",
+              "#": "transform[#](curve_of('AO.26', 'curves', 'AO', 'AO.244'), curve_points('246', 249, Tms, V))",
               "V": "transform[#, V]()",
-              "Tms": "transform[#, Tms]()"
+              "Tms": "transform[#, Tms](scale(0.001))"
             }
           }
         }
@@ -353,19 +357,19 @@
         "Crv[#]": {
           "#": "transform(as_list())",
           "MustTrip": {
-            "ActPt": "transform[AO, 246](when_equal('AO.244', 'AO.23'))",
+            "ActPt": "transform[#](curve_of('AO.23', 'curves', 'AO', 'AO.244'), pick('246'))",
             "Pt[#]": {
-              "#": "transform[AO](when_equal('AO.244', 'AO.23'), pairs(249, 100, V, Tms), take('AO.246'))",
+              "#": "transform[#](curve_of('AO.23', 'curves', 'AO', 'AO.244'), curve_points('246', 249, Tms, V))",
               "V": "transform[#, V]()",
-              "Tms": "transform[#, Tms]()"
+              "Tms": "transform[#, Tms](scale(0.001))"
             }
           },
           "MomCess": {
-            "ActPt": "transform[AO, 246](when_equal('AO.244', 'AO.25'))",
+            "ActPt": "transform[#](curve_of('AO.25', 'curves', 'AO', 'AO.244'), pick('246'))",
             "Pt[#]": {
-              "#": "transform[AO](when_equal('AO.244', 'AO.25'), pairs(249, 100, V, Tms), take('AO.246'))",
+              "#": "transform[#](curve_of('AO.25', 'curves', 'AO', 'AO.244'), curve_points('246', 249, Tms, V))",
               "V": "transform[#, V]()",
-              "Tms": "transform[#, Tms]()"
+              "Tms": "transform[#, Tms](scale(0.001))"
             }
           }
         }
