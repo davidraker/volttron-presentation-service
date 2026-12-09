@@ -4,7 +4,7 @@ build-backend = "poetry.core.masonry.api"
 
 [project]
 name = "interoperability-service"
-version = "0.2"
+version = "1.0.0"
 description = "The interoperability service: resources, formats and the transforms between them, with discovery."
 authors = [{name = "David Raker", email = "david.raker@pnnl.gov"}]
 license = "Apache-2.0"
@@ -21,12 +21,12 @@ dependencies = [
     "volttron-core>=2.0.0rc30",
     "networkx>=3.0",   # TODO: Up this to >=3.6 once VOLTTRON does not need to support python 3.10 anymore.
     "pydantic>=2.11",
-    "icm-lib-transforms>=0.1.0",
-    "icm-lib-resources>=0.1.0",
-    "icm-lib-models-sunspec>=0.1.0",
-    "icm-lib-models-ieee1815-2>=0.1.0",
-    "icm-lib-models-ieee2030-5>=0.1.0",
-    "icm-lib-models-openfmb>=0.1.0",
+    "icm-lib-transforms>=1.0.0",
+    "icm-lib-resources>=1.0.0",
+    "icm-lib-models-sunspec>=1.0.0",
+    "icm-lib-models-ieee1815-2>=1.0.0",
+    "icm-lib-models-ieee2030-5>=1.0.0",
+    "icm-lib-models-openfmb>=1.0.0",
     "treelib>=1.8",
 ]
 
