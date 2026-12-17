@@ -211,6 +211,9 @@ def _discover_dnp3(options: dict, common: dict, driver_identity: str, service_id
             if store.slot != 'selector':
                 counts[store.area].add(store.slot)
         device.notes.append('stored instances: ' + ', '.join(f'{len(v)} {k}{"s" if len(v) != 1 else ""} ({len([s for s in stores if s.area == k and s.slot != "selector"]) // max(len(v), 1)} values each)' for k, v in counts.items()))
+    if served:
+        # The range a master may write to each analog output: the standard's, narrowed by the device's own limits.
+        rows = dnp3_discovery.with_range_columns(rows, (options.get('compose') or {}).get('limits'))
     device_config = dnp3_discovery.device_config('dnp3', common['registry_name'], outstation_ip=options.get('outstation_ip', '127.0.0.1'),
                                                  port=int(options.get('port') or 20000), master_id=int(options.get('master_id') or 2),
                                                  outstation_id=int(options.get('outstation_id') or 1))

@@ -264,3 +264,45 @@ def test_discover_puts_mux_areas_on_the_served_remote_config():
                                                  'compose': {'functions': ['volt_var'], 'curves': {'pairs': 2, 'stored': 2}}}, None)
     remote = next(e for e in result['entries'] if e['name'].startswith('devices/'))['data']['remote_config']
     assert remote['mux_areas']['curve']['references'][0]['uid'] == 'DVVR.VVArCrv' and 'schedule' not in remote['mux_areas']
+
+
+# --- the range a master may write to a served analog output --------------------------------------------------------
+def _served_rows(**options):
+    spec = {'functions': ['volt_var'], 'curves': {'pairs': 4, 'stored': 2}, **options.pop('compose', {})}
+    result = discovery_service.discover('dnp3', {'topic': 'site/served', 'role': 'server', 'compose': spec, **options}, None)
+    return {row['volttron_point_name']: row for row in next(e for e in result['entries'] if e['type'] == 'csv')['data']}
+
+
+def test_served_analog_outputs_carry_the_standards_range_in_the_scaling_units():
+    driver = _served_rows(scaling='driver')
+    service = _served_rows(scaling='service')
+    # AO87 (Maximum Active Power Limit, percent): 0 to 1000 on the wire, multiplier 0.1
+    assert (driver['AO_87']['scaling'], driver['AO_87']['minimum'], driver['AO_87']['maximum']) == (0.1, 0.0, 100.0)
+    assert (service['AO_87']['scaling'], service['AO_87']['minimum'], service['AO_87']['maximum']) == (1, 0, 1000)
+
+
+def test_only_wire_analog_outputs_have_a_range():
+    rows = _served_rows()
+    assert rows['AI_1']['minimum'] == rows['AI_1']['maximum'] == ''
+    assert all(row['minimum'] == row['maximum'] == '' for row in rows.values() if not row['volttron_point_name'].startswith('AO_') or row.get('mux_area'))
+    assert any(row['minimum'] != '' for row in rows.values())
+    client = discovery_service.discover('dnp3', {'topic': 'site/served', 'registry_csv': 'volttron_point_name,index\nAO_87,87\n', 'conformance': 'none'}, None)
+    assert 'minimum' not in next(e for e in client['entries'] if e['type'] == 'csv')['data'][0]
+
+
+def test_limits_narrow_the_standards_range_by_name_or_identifier():
+    rows = _served_rows(scaling='driver', compose={'limits': {'AO_87': (10, 50), 'DVVR.VRefTmms': {'maximum': 600}}})
+    assert (rows['AO_87']['minimum'], rows['AO_87']['maximum']) == (10, 50)
+    assert (rows['AO_220']['minimum'], rows['AO_220']['maximum']) == (0.0, 600)       # only the maximum given: the standard's minimum stays
+
+
+@pytest.mark.parametrize('limits, message', [
+    ({'AO_87': (0, 500)}, 'above the standard'),
+    ({'AO_87': (-1, 50)}, 'below the standard'),
+    ({'AO_87': (60, 50)}, 'above its maximum'),
+    ({'AO_9999': (0, 1)}, 'not an analog output'),
+    ({'AI_1': (0, 1)}, 'not an analog output'),
+])
+def test_limits_outside_the_standards_range_are_refused(limits, message):
+    with pytest.raises(ValueError, match=message):
+        _served_rows(scaling='driver', compose={'limits': limits})

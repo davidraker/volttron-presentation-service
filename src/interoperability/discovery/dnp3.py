@@ -180,6 +180,65 @@ def with_mux_columns(rows: list[dict]) -> list[dict]:
     return [{**row, **{c: row.get(c, '') for c in MUX_COLUMNS}} for row in rows]
 
 
+#: Registry columns of a served point's range for the master's writes, in the units of the Scaling column.
+RANGE_COLUMNS = ('minimum', 'maximum')
+
+
+def with_range_columns(rows: list[dict], limits: dict[str, Any] | None = None) -> list[dict]:
+    """Every row with ``minimum`` and ``maximum``: the range a master may write to an analog output, in the units the
+    row's ``scaling`` gives (the point definition's wire range times the multiplier in driver mode, the wire range itself
+    in service mode). Empty on every other row, and on store rows (the multiplexer's buffers).
+
+    ``limits`` narrows the standard's range to the device's own: ``{point: (minimum, maximum)}`` or
+    ``{point: {'minimum': .., 'maximum': ..}}``, the point named by its identifier (``DWMX.WLimPct``) or its name
+    (``AO_87``), in the same units. A limit must lie inside the standard's range, and the minimum may not exceed the maximum."""
+    wanted = _limits(limits or {}, rows)
+    out = []
+    for row in rows:
+        row = {**row, 'minimum': '', 'maximum': ''}
+        name = row.get('volttron_point_name') or ''
+        if name.startswith('AO_') and not row.get('mux_area'):
+            definition = dnp3_point_definition(name)
+            factor = float(row.get('scaling') or 1)
+            low, high = (_scaled(definition.minimum, factor), _scaled(definition.maximum, factor))
+            chosen_low, chosen_high = wanted.get(name, (None, None))
+            row['minimum'] = low if chosen_low is None else chosen_low
+            row['maximum'] = high if chosen_high is None else chosen_high
+            if row['minimum'] == '' or row['maximum'] == '':
+                row['minimum'] = row['maximum'] = ''
+        out.append(row)
+    return out
+
+
+def _scaled(value, factor: float):
+    return '' if value is None else round(float(value) * factor, 9)
+
+
+def _limits(limits: dict, rows: list[dict]) -> dict[str, tuple]:
+    """The ``limits`` as ``{point name: (minimum, maximum)}``, checked against the standard's range."""
+    by_uid = {row.get('point_name'): row for row in rows if row.get('volttron_point_name', '').startswith('AO_') and not row.get('mux_area')}
+    by_name = {row['volttron_point_name']: row for row in by_uid.values()}
+    resolved = {}
+    for key, limit in limits.items():
+        row = by_name.get(key) or by_uid.get(key)
+        if row is None:
+            raise ValueError(f'limits: {key!r} is not an analog output of this outstation (name it by identifier or as AO_<index>)')
+        low, high = (limit.get('minimum'), limit.get('maximum')) if isinstance(limit, dict) else tuple(limit)
+        definition = dnp3_point_definition(row['volttron_point_name'])
+        factor = float(row.get('scaling') or 1)
+        floor, ceiling = _scaled(definition.minimum, factor), _scaled(definition.maximum, factor)
+        tolerance = 1e-9 * max(abs(float(floor or 0)), abs(float(ceiling or 0)), 1.0)
+        if low is not None and floor != '' and float(low) < float(floor) - tolerance:
+            raise ValueError(f'limits: {key} minimum {low} is below the standard\'s {floor}')
+        if high is not None and ceiling != '' and float(high) > float(ceiling) + tolerance:
+            raise ValueError(f'limits: {key} maximum {high} is above the standard\'s {ceiling}')
+        if (low if low is not None else floor) != '' and (high if high is not None else ceiling) != '' and \
+                float(low if low is not None else floor) > float(high if high is not None else ceiling):
+            raise ValueError(f'limits: {key} minimum {low} is above its maximum {high}')
+        resolved[row['volttron_point_name']] = (low, high)
+    return resolved
+
+
 def fake_registry_rows(device: DiscoveredDnp3Device, scaling: str) -> list[dict]:
     rows = []
     for p in device.points:
