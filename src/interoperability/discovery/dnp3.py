@@ -211,7 +211,7 @@ def with_range_columns(rows: list[dict], limits: dict[str, Any] | None = None) -
 
 
 def _scaled(value, factor: float):
-    return '' if value is None else round(float(value) * factor, 9)
+    return '' if value is None else float(f'{float(value) * factor:.12g}')       # no float noise (2147483647 x 0.1)
 
 
 def _limits(limits: dict, rows: list[dict]) -> dict[str, tuple]:
