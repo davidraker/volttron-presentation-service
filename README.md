@@ -598,7 +598,7 @@ Pubsub subscriptions:
 
 ## Consuming a resource from another agent
 
-`icm.resources.resource.ResourceData` (from the `icm-lib-resources` package, installed with its `volttron`
+`icm.resources.resource.ResourceData` (from the `interop-cm-lib-resources` package, installed with its `volttron`
 extra) is a client-side helper. It resolves a UAI through
 the service, compiles the returned transform with the resource's `parameters` bound, subscribes
 to the canonical publication topic, and delivers transformed payloads to your callback under
@@ -704,9 +704,9 @@ needs `protobuf>=6.31` on the path; the generated package needs only pydantic. `
 universe used by the transform registry is derived from these classes.
 
 The protobuf side knows every OpenFMB edition at once. `icm/resources/openfmb/generate_descriptors.py` (in the
-`icm-lib-resources` package, beside the loader) reads the serialised
+`interop-cm-lib-resources` package, beside the loader) reads the serialised
 file descriptors out of the `psm-protobuf-python` bindings at each release tag (`v1.0.0` to `v2.2.0`)
-and stores one `FileDescriptorSet` per edition in the `icm-lib-resources` package
+and stores one `FileDescriptorSet` per edition in the `interop-cm-lib-resources` package
 (`icm/resources/openfmb/descriptors/`); at runtime `icm.resources.openfmb.descriptors` loads each into a
 private descriptor pool, because protobuf's shared default pool refuses a second edition of the same
 `.proto` file. `icm.resources.codecs.openfmb`

@@ -21,19 +21,19 @@ dependencies = [
     "volttron-core>=2.0.0rc30",
     "networkx>=3.0",   # TODO: Up this to >=3.6 once VOLTTRON does not need to support python 3.10 anymore.
     "pydantic>=2.11",
-    "icm-lib-transforms>=1.0.0",
-    "icm-lib-resources>=1.0.0",
-    "icm-lib-models-sunspec>=1.0.0",
-    "icm-lib-models-ieee1815-2>=1.0.0",
-    "icm-lib-models-ieee2030-5>=1.0.0",
-    "icm-lib-models-openfmb>=1.0.0",
+    "interop-cm-lib-transforms>=1.0.0",
+    "interop-cm-lib-resources>=1.0.0",
+    "interop-cm-lib-models-sunspec>=1.0.0",
+    "interop-cm-lib-models-ieee1815-2>=1.0.0",
+    "interop-cm-lib-models-ieee2030-5>=1.0.0",
+    "interop-cm-lib-models-openfmb>=1.0.0",
     "treelib>=1.8",
 ]
 
 [project.optional-dependencies]
 # discovery: scanning devices. pysunspec2 for SunSpec (interoperability.discovery.sunspec), dnp3py for the integrity poll
 # of a DNP3 outstation (interoperability.discovery.dnp3_scan).
-# openfmb: protobuf encoding of OpenFMB profiles (icm.resources.codecs, through icm-lib-resources) needs the protobuf runtime.
+# openfmb: protobuf encoding of OpenFMB profiles (icm.resources.codecs, through interop-cm-lib-resources) needs the protobuf runtime.
 discovery = ["pysunspec2>=1.3", "dnp3py>=0.6"]
 openfmb = ["protobuf>=6.31.1"]
 # e2e: the real-platform and matrix harnesses (PlatformCLI, AgentSources, harness helpers), first released after

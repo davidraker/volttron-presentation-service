@@ -1,4 +1,4 @@
-"""The OpenFMB field universe the service scores chains against comes from the icm-lib-models-openfmb classes."""
+"""The OpenFMB field universe the service scores chains against comes from the interop-cm-lib-models-openfmb classes."""
 from interoperability import field_universe
 
 def test_openfmb_field_universe_comes_from_the_profiles():

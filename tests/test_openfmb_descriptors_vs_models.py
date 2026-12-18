@@ -1,4 +1,4 @@
-"""The service's generated OpenFMB pydantic models against the descriptors icm-lib-resources ships: same message names,
+"""The service's generated OpenFMB pydantic models against the descriptors interop-cm-lib-resources ships: same message names,
 same fields for the newest edition, and a decoded wire message validates as the model."""
 import pytest
 
