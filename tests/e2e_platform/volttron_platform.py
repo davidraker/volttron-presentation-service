@@ -16,13 +16,13 @@ from volttrontesting.platform_cli import PlatformCLI, PlatformError    # noqa: F
 # Unlockable git/path sources, the RTC agent's classic-VOLTTRON pin, and volttron-testing itself: PlatformCLI writes the
 # platform's poetry project from every distribution in this environment, and a test library's requirements (docker,
 # pytest-timeout, ...) have no place in the platform's lock (interoperability-service #9, volttron-testing #89).
-EXCLUDED = ('protocol-proxy-dnp3', 'dnp3py', 'volttron-lib-dnp3-driver', 'volttron-realtime-control', 'volttron-testing')
+EXCLUDED = ('protocol-proxy-dnp3', 'dnp3py', 'volttron-lib-dnp3-driver', 'interop-cm-realtime-control', 'volttron-testing')
 
 SOURCES = AgentSources()
 for name, distribution, checkout in (('interoperability-service', 'interoperability-service', 'interoperability_service'),
-                                     ('resource-bridge', 'volttron-resource-bridge', 'resource-bridge'),
-                                     ('message-bus-adapter', 'volttron-message-bus-adapter', 'message-bus-adapter'),
-                                     ('rtc-agent', 'volttron-realtime-control', 'rtc_agent')):
+                                     ('resource-bridge', 'interop-cm-resource-bridge', 'resource-bridge'),
+                                     ('message-bus-adapter', 'interop-cm-message-bus-adapter', 'message-bus-adapter'),
+                                     ('rtc-agent', 'interop-cm-realtime-control', 'rtc_agent')):
     SOURCES.register(name, distribution=distribution, tree=('DER_CONTROL_MODULES', checkout), published=False)
 
 AGENTS = [AgentSpec('platform-driver', 'platform.driver', 'driver'),

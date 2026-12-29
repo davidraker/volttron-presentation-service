@@ -1,5 +1,5 @@
 """Tests for the transform registry and the bundled transform definitions (the expression language itself is tested
-in icm-lib-transforms)."""
+in interop-cm-lib-transforms)."""
 import json
 import logging
 from importlib import resources
