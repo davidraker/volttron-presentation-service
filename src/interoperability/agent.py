@@ -3,7 +3,7 @@ import logging
 import sys
 
 from importlib import resources
-from importlib.metadata import distribution, PackageNotFoundError
+from importlib.metadata import distribution, PackageNotFoundError, version as distribution_version
 from typing import cast
 
 try:
@@ -21,7 +21,10 @@ from .transform_registry import TransformNotFoundError, TransformRegistry
 from .mapping_engine import  ResourceNode, UAITree
 
 _log = logging.getLogger(__name__)
-__version__ = '1.0'
+try:
+    __version__ = distribution_version('interoperability-service')
+except PackageNotFoundError:
+    __version__ = '0+unknown'
 
 
 def _field_map_rows(field_map) -> list[dict]:

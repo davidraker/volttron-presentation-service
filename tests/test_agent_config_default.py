@@ -71,3 +71,8 @@ def test_set_default_uses_the_name_configure_main_subscribes_to(monkeypatch):
     default_name, _ = fake_config.set_default_calls[0]
     _, _, subscribed_pattern = fake_config.subscribe_calls[0]
     assert default_name == subscribed_pattern
+
+
+def test_the_agent_reports_the_installed_distribution_version():
+    from importlib.metadata import version
+    assert agent_module.__version__ == version('interoperability-service')
